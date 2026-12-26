@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="NumberGuessingGame/NumberGuessingGame.vcxproj" Id="57599a12-10ff-411e-b328-df7e67bdd330" />
+</Solution>
