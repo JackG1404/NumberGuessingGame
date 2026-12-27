@@ -1,6 +1,7 @@
 #include <iostream>
 #include <ctime>
 #include <cstdlib>
+#include <limits>
 
 /*
 Number Guessing Game
@@ -22,63 +23,65 @@ step 5: when the user guesses the right number, you will either be told win or l
 
 */
 
-int askForUserGuess(int userGuess, int guessCounter);
+const int maxGuesses = 7;
+const int maxValue = 100;
+const int minValue = 1;
 
+int askForUserGuess();
 
 int main() {
 	
 	int guessCounter = 0;
-	bool hasGuessed = false;
 	int userGuess{};
+	
 	// Get a different number each time the program runs i assume because it uses the time as a seed
 	srand(time(0));
 
 	// Generate a random number between 1 and 100. * explaination at the bottom
-	int randomNum = rand() % 100 + 1;
+	int secretNum = rand() % (maxValue - minValue + 1) + minValue;
 
 	// keeps asking to input a number while the user hasn't guessed correctly
 	do {
-
-		userGuess = askForUserGuess(userGuess, guessCounter);
-
+		userGuess = askForUserGuess();
 		guessCounter++;
 
-		if (userGuess < randomNum) {
+		if (userGuess < secretNum) {
 			std::cout << "Too low!\n";
 		}
-		else if (userGuess > randomNum) {
+		else if (userGuess > secretNum) {
 			std::cout << "Too high!\n";
 		}
-		else if (userGuess == randomNum && guessCounter <= 7) {
-			hasGuessed = true;
-			std::cout << "Wow good job! The number was " << randomNum << " and it took you " << guessCounter << " guesses, you win!\n";
-		}
-		else if (userGuess == randomNum){
-			hasGuessed = true;
-			std::cout << "Wow good job! The number was " << randomNum << " but it took you " << guessCounter << " guesses, you lose!\n";
-		}
+		else {
+			std::cout << "Wow good job! The number was " << secretNum << " and it took you " << guessCounter << " guesses, ";
 
+			if (guessCounter <= maxGuesses) {
+				std::cout << "you win!\n";
+			}
+			else
+			{
+				std::cout << "you lose!\n";
+			}
+		}
 	}
 
-
-
-	while (!hasGuessed);
-
+	while (userGuess != secretNum);
 }
 
-int askForUserGuess(int userGuess, int guessCounter) {
-	std::cout << "Type your guess from 1-100, try to guess in 7 or less goes: ";
-	std::cin >> userGuess;
+int askForUserGuess() {
+	int input{};
 
-	if (userGuess > 100 || userGuess < 1 || std::cin.peek() != '\n') {
+	std::cout << "Type your guess from " << minValue << "-" << maxValue << ", try to guess in " << maxGuesses << " or less goes: ";
+	std::cin >> input;
+
+	if (input > maxValue || input < minValue || std::cin.peek() != '\n') {
 		std::cout << "Please input a valid number: \n";
 		std::cin.clear();
 		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-		userGuess = askForUserGuess(userGuess, guessCounter);
+		input = askForUserGuess();
 	}
 
-	return userGuess;
+	return input;
 
 }
 
