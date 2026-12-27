@@ -22,13 +22,14 @@ step 5: when the user guesses the right number, you will either be told win or l
 
 */
 
+int askForUserGuess(int userGuess, int guessCounter);
+
+
 int main() {
-
-	bool hasGuessed = false;
-	int userGuess;
+	
 	int guessCounter = 0;
-
-
+	bool hasGuessed = false;
+	int userGuess{};
 	// Get a different number each time the program runs i assume because it uses the time as a seed
 	srand(time(0));
 
@@ -36,19 +37,10 @@ int main() {
 	int randomNum = rand() % 100 + 1;
 
 	// keeps asking to input a number while the user hasn't guessed correctly
-
 	do {
 
-		std::cout << "Type your guess from 1-100, try to guess in 7 or less goes: ";
-		std::cin >> userGuess;
+		userGuess = askForUserGuess(userGuess, guessCounter);
 
-		if (userGuess > 100 || userGuess < 1 || std::cin.peek() != '\n') {
-			std::cout << "Please input a valid number: \n";
-			std::cin.clear();
-			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-
-			continue;
-		}
 		guessCounter++;
 
 		if (userGuess < randomNum) {
@@ -65,10 +57,28 @@ int main() {
 			hasGuessed = true;
 			std::cout << "Wow good job! The number was " << randomNum << " but it took you " << guessCounter << " guesses, you lose!\n";
 		}
-		
+
 	}
 
+
+
 	while (!hasGuessed);
+
+}
+
+int askForUserGuess(int userGuess, int guessCounter) {
+	std::cout << "Type your guess from 1-100, try to guess in 7 or less goes: ";
+	std::cin >> userGuess;
+
+	if (userGuess > 100 || userGuess < 1 || std::cin.peek() != '\n') {
+		std::cout << "Please input a valid number: \n";
+		std::cin.clear();
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+		userGuess = askForUserGuess(userGuess, guessCounter);
+	}
+
+	return userGuess;
 
 }
 
